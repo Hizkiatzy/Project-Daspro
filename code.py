@@ -190,3 +190,41 @@ KATALOG_BAHAN = {
         },
     },
 }
+def hitung_kedaluwarsa(tgl_produksi, aturan_durasi):
+    """Menghitung tanggal kedaluwarsa berdasarkan aturan durasi."""
+    if aturan_durasi is None:
+        return None
+
+    satuan, nilai = aturan_durasi
+    if satuan == "hari":
+        return tgl_produksi + timedelta(days=nilai)
+    elif satuan == "minggu":
+        return tgl_produksi + timedelta(weeks=nilai)
+    elif satuan == "bulan":
+        return tambah_bulan(tgl_produksi, nilai)
+    return None
+def tampilkan_menu_bahan():
+    print("\n" + "=" * 75)
+    print("DAFTAR PILIHAN BAHAN MAKANAN")
+    print("=" * 75)
+    for no, item in KATALOG_BAHAN.items():
+        print(f"{no:2d}. {item['nama']} - [{item['info_masa_simpan']}]")
+    print(" 0. [Input Manual] Tambah bahan makanan sendiri (misal: Sosis)")
+    print("=" * 75)
+
+
+def tampilkan_data_tersimpan(data_tersimpan):
+    print("\n" + "=" * 75)
+    print("DATA BAHAN MAKANAN & TANGGAL KEDALUWARSA TERSIMPAN")
+    print("=" * 75)
+    if not data_tersimpan:
+        print("Belum ada data yang tersimpan.")
+    else:
+        for kode, info in data_tersimpan.items():
+            print(f"ID [{kode}] {info['nama_bahan']}")
+            print(f" - Status Kemasan   : {info['status_kemasan']}")
+            print(f" - Penyimpanan      : {info['penyimpanan']}")
+            print(f" - Tanggal Produksi : {info['tanggal_produksi']}")
+            print(f" - Tanggal Kedaluwarsa: {info['tanggal_kedaluwarsa']}")
+            print(f" - Catatan          : {info['keterangan']}")
+            print("-" * 75)
